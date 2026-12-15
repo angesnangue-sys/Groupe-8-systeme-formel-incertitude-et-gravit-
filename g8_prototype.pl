@@ -86,7 +86,7 @@ evaluer_gravite(Faits, Hypotheses, Niveau, Alerte) :-
 
 % Determination du niveau le plus eleve
 
-determiner_niveau([], indetermine).
+determiner_niveau([], indetermine) :- !.
 
 determiner_niveau(Priorites, Niveau) :- 
     Priorites \= [],
@@ -182,4 +182,4 @@ executer_module_g8(
             Information
         ).
 
-        
+
