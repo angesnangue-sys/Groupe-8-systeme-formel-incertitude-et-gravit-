@@ -155,3 +155,31 @@ charger_informations(Informations) :-
         Informations
     ).
 
+%================================================================
+% 9. MOTEUR CENTRAL DU GROUPE 8
+%================================================================
+
+executer_module_g8(
+    Hypotheses,
+    Faits,
+    Informations,
+    Seuil,
+    Resultat
+) :-
+    classer_hypotheses(Hypotheses, Classees),
+    meilleure_hypothese(Hypotheses, Meilleure),
+    evaluer_ambiguite(Hypotheses, Seuil, Ambiguite),
+    evaluer_gravite(Faits, Hypotheses, Niveau, Alerte),
+
+    selectionner_information(Informations, Information),
+
+        Resultat = resultat_g8(
+            Classees,
+            Meilleure,
+            Ambiguite,
+            Niveau,
+            Alerte,
+            Information
+        ).
+
+        
